@@ -1,1 +1,3 @@
 build*/
+binary.uf2
+.mypy_cache
