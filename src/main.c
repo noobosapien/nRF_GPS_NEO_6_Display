@@ -1,24 +1,26 @@
-#include <stdio.h>
-#include <zephyr/kernel.h>
-#include <zephyr/drivers/gpio.h>
-#include <zephyr/drivers/uart.h>
+#include "app_pch.h"
 
-#define SLEEP_TIME_MS   5000
+#define RX_TIMEOUT_US (10 * 1000)
+
+struct k_fifo gps_fifo;
 
 int main(void)
 {
-        const struct device *console_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_console));
-        uint32_t dtr = 0;
 
-        while (!dtr) {
-                uart_line_ctrl_get(console_dev, UART_LINE_CTRL_DTR, &dtr);
-                k_msleep(100);
-        }
+	k_fifo_init(&gps_fifo);
 
-        while(1){
-                printk("Project: initiated\n");
-		k_msleep(SLEEP_TIME_MS);
-        }
+	const struct device *console_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_console));
 
-        return 0;
+	uint32_t dtr = 0;
+
+	while (!dtr) {
+		uart_line_ctrl_get(console_dev, UART_LINE_CTRL_DTR, &dtr);
+		k_msleep(100);
+	}
+
+	while (1) {
+        k_msleep(50);
+	}
+
+	return 0;
 }
